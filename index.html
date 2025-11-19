@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynamic Quiz App</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Dynamic Quiz</h1>
+      <div class="meta">
+        <label>
+          Category:
+          <select id="categorySelect">
+            <option value="general">General</option>
+            <option value="tech">Tech</option>
+          </select>
+        </label>
+        <label>
+          Difficulty:
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button id="startBtn">Start Quiz</button>
+      </div>
+    </header>
+
+    <!-- Quiz Area -->
+    <main id="quizArea" class="hidden">
+      <div id="questionHeader">
+        <div id="qIndex"></div>
+        <div id="timer">Time: <span id="timeRemaining">00</span>s</div>
+      </div>
+
+      <section id="questionBox">
+        <h2 id="questionText"></h2>
+        <ul id="optionsList"></ul>
+      </section>
+
+      <div class="nav">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+        <button id="submitBtn">Submit</button>
+      </div>
+    </main>
+
+    <!-- Result Area -->
+    <section id="resultArea" class="hidden">
+      <h2>Results</h2>
+      <div id="summary">
+        <p>Total Questions: <span id="totalQ">0</span></p>
+        <p>Correct: <span id="correctCount">0</span></p>
+        <p>Incorrect: <span id="incorrectCount">0</span></p>
+        <p>Score: <span id="scorePercent">0</span>%</p>
+      </div>
+
+     <div class="charts">
+  <!-- Small Correct Circle -->
+  <div class="small-circle" id="correctCircle">
+    <span id="correctPercentText">0%</span>
+  </div>
+
+  <!-- Small Wrong Circle -->
+  <div class="small-circle wrong" id="wrongCircle">
+    <span id="wrongPercentText">0%</span>
+  </div>
+
+  <!-- Keep time chart -->
+  <canvas id="timeChart" width="600" height="200"></canvas>
+</div>
+
+
+      <div id="detailList"></div>
+      <button id="retryBtn">Retry</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
